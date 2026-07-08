@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{ box-sizing:border-box; }
+    body{ margin:0; }
+  </style>
+</helmet>
+
+<div style="font-family:'Hanken Grotesk',sans-serif; background:#e7e5df; min-width:100%; width:max-content; min-height:100vh; box-sizing:border-box; padding:48px; color:#1c1b18;">
+  <div style="display:flex; gap:56px; align-items:flex-start;">
+
+    <!-- PHONE -->
+    <div style="flex:none;">
+      <div style="font-size:12px; color:#6b6862; margin-bottom:12px; font-weight:600; letter-spacing:.02em;">Score — participant view, phone first</div>
+      <x-import component="IOSDevice" from="./ios-frame.jsx" hint-size="402,874">
+        <div style="height:100%; display:flex; flex-direction:column; background:#f6f5f1; font-family:'Hanken Grotesk',-apple-system,sans-serif; color:#1c1b18;">
+
+          <!-- top bar -->
+          <div style="padding:58px 20px 14px; background:#fff; border-bottom:1px solid #efece5;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#6b6862; white-space:nowrap; flex:none;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><rect x="4" y="10.5" width="16" height="10.5" rx="2" fill="#8c887f"></rect><path d="M7 10.5V7a5 5 0 0 1 10 0v3.5" stroke="#8c887f" strokeWidth="2" fill="none"></path></svg>
+                private to you
+              </span>
+              <span style="display:flex; align-items:center; gap:5px; font-size:12px; font-weight:600; color:#0f6b62; opacity:{{ saveDim }};">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-11" stroke="#0f6b62" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+                {{ saveText }}
+              </span>
+            </div>
+            <div style="font-size:13px; color:#8c887f; margin-top:9px;">{{ sessionName }}</div>
+            <div style="display:flex; align-items:center; gap:11px; margin-top:11px;">
+              <div style="flex:1; height:5px; background:#eceae3; border-radius:3px; overflow:hidden;">
+                <div style="height:100%; width:{{ progressW }}; background:#0f6b62;"></div>
+              </div>
+              <span style="font-size:12px; color:#8c887f; white-space:nowrap; font-variant-numeric:tabular-nums;">{{ counter }}</span>
+            </div>
+          </div>
+
+          <!-- scroll area -->
+          <div style="flex:1; overflow:auto;">
+            <sc-if value="{{ scoring }}" hint-placeholder-val="{{ true }}">
+              <div style="padding:20px 20px 22px;">
+                <div style="display:flex; align-items:center; gap:9px;">
+                  <span style="font-size:11px; font-weight:600; color:#0f6b62; background:rgba(15,107,98,.10); padding:3px 9px; border-radius:20px;">{{ cat }}</span>
+                  <span style="font-size:12px; color:#8c887f;">{{ ratedText }}</span>
+                </div>
+                <div style="font-size:25px; font-weight:600; letter-spacing:-.01em; margin-top:13px; line-height:1.12;">{{ critName }}</div>
+
+                <sc-if value="{{ inv }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex; align-items:center; gap:7px; margin-top:12px; background:rgba(179,120,26,.09); border:1px solid rgba(179,120,26,.25); border-radius:7px; padding:8px 11px;">
+                    <span style="width:6px; height:6px; border-radius:50%; background:#b3781a; flex:none;"></span>
+                    <span style="font-size:12px; color:#7a5512; line-height:1.35;">This scale is inverted — a 5 means <strong style="font-weight:600;">{{ hi }}</strong>, the good end.</span>
+                  </div>
+                </sc-if>
+
+                <div style="display:flex; justify-content:space-between; gap:14px; margin-top:18px;">
+                  <div style="max-width:48%;">
+                    <div style="font-size:13px; font-weight:600; color:#3c3a35;">1 · low</div>
+                    <div style="font-size:12px; color:#8c887f; line-height:1.3; margin-top:1px;">{{ lo }}</div>
+                  </div>
+                  <div style="max-width:48%; text-align:right;">
+                    <div style="font-size:13px; font-weight:600; color:#0f6b62;">5 · good</div>
+                    <div style="font-size:12px; color:#8c887f; line-height:1.3; margin-top:1px;">{{ hi }}</div>
+                  </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:16px; margin-top:20px;">
+                  <sc-for list="{{ options }}" as="opt" hint-placeholder-count="6">
+                    <div>
+                      <div style="font-size:15px; font-weight:600; margin-bottom:9px;">{{ opt.name }}</div>
+                      <div style="display:flex; gap:7px; align-items:stretch;">
+                        <sc-for list="{{ opt.buttons }}" as="btn" hint-placeholder-count="5">
+                          <button onClick="{{ btn.onClick }}" style="{{ btn.style }}">{{ btn.n }}</button>
+                        </sc-for>
+                        <button onClick="{{ opt.onUnsure }}" style="{{ opt.unsureStyle }}">not sure</button>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+              <div style="min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px 30px;">
+                <div style="width:62px; height:62px; border-radius:50%; background:rgba(15,107,98,.10); display:flex; align-items:center; justify-content:center;">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4 10-11" stroke="#0f6b62" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"></path></svg>
+                </div>
+                <div style="font-size:22px; font-weight:600; margin-top:20px;">Scores submitted</div>
+                <div style="font-size:14px; color:#6b6862; margin-top:8px; line-height:1.5;">Thanks — all 12 criteria are in. Your scores stay private until the facilitator reveals the result to the room.</div>
+                <button onClick="{{ onReview }}" style="margin-top:24px; background:#fff; color:#3c3a35; border:1px solid #d9d5ca; font-family:inherit; font-size:14px; font-weight:600; padding:11px 18px; border-radius:8px; cursor:pointer;">Review my scores</button>
+              </div>
+            </sc-if>
+          </div>
+
+          <!-- footer -->
+          <sc-if value="{{ scoring }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:13px 20px 30px; border-top:1px solid #e4e1d9; background:#fff;">
+              <div style="display:flex; align-items:center; justify-content:center; gap:6px; font-size:12px; color:#8c887f; margin-bottom:12px;">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none"><rect x="4" y="10.5" width="16" height="10.5" rx="2" fill="#a7a399"></rect><path d="M7 10.5V7a5 5 0 0 1 10 0v3.5" stroke="#a7a399" strokeWidth="2" fill="none"></path></svg>
+                Scores stay private until the facilitator reveals.
+              </div>
+              <div style="display:flex; gap:11px;">
+                <button onClick="{{ onBack }}" style="{{ backStyle }}">Back</button>
+                <button onClick="{{ onNext }}" style="flex:1; height:50px; border:none; border-radius:10px; background:#0f6b62; color:#fff; font-family:inherit; font-size:16px; font-weight:600; cursor:pointer;">{{ nextLabel }}</button>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </x-import>
+    </div>
+
+    <!-- ANNOTATIONS -->
+    <div style="flex:none; width:340px; padding-top:34px;">
+      <div style="font-size:18px; font-weight:600; letter-spacing:-.01em; margin-bottom:6px;">Why this screen works this way</div>
+      <div style="font-size:13px; color:#8c887f; line-height:1.5; margin-bottom:24px;">Five decisions protect the quality of what the room scores privately.</div>
+
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="border-top:1px solid #d8d4c9; padding-top:14px;">
+          <div style="font-size:14px; font-weight:600;">Criterion first, not option first</div>
+          <div style="font-size:13px; color:#6b6862; line-height:1.5; margin-top:4px;">One criterion fills the screen and you rate every option against that single yardstick. Faster and more consistent than re-reading a shifting list of criteria per option.</div>
+        </div>
+        <div style="border-top:1px solid #d8d4c9; padding-top:14px;">
+          <div style="font-size:14px; font-weight:600;">A 5 always means the good end</div>
+          <div style="font-size:13px; color:#6b6862; line-height:1.5; margin-top:4px;">Several sustainability criteria invert — least time, fewest people, little dependency. The stated anchors and the amber flag stop people scoring them backwards.</div>
+        </div>
+        <div style="border-top:1px solid #d8d4c9; padding-top:14px;">
+          <div style="font-size:14px; font-weight:600;">Not sure is a first-class choice</div>
+          <div style="font-size:13px; color:#6b6862; line-height:1.5; margin-top:4px;">An explicit abstain — different from a 1 and different from a blank — so honest uncertainty never gets read as a low score.</div>
+        </div>
+        <div style="border-top:1px solid #d8d4c9; padding-top:14px;">
+          <div style="font-size:14px; font-weight:600;">Autosave on every tap</div>
+          <div style="font-size:13px; color:#6b6862; line-height:1.5; margin-top:4px;">A quiet saved indicator confirms each change. Close the tab mid-session and you resume exactly where you left off.</div>
+        </div>
+        <div style="border-top:1px solid #d8d4c9; padding-top:14px;">
+          <div style="font-size:14px; font-weight:600;">Option order is randomized</div>
+          <div style="font-size:13px; color:#6b6862; line-height:1.5; margin-top:4px;">Each participant sees options in a different order, so whatever sits at the top of the list gets no anchoring bump.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.CRIT = [
+      { id:'c1',  cat:'Impact',         name:'Builds durable skills for participants', lo:'minimal', hi:'strong' },
+      { id:'c2',  cat:'Sustainability', name:'Revenue model', lo:'short term and extractive', hi:'long term and recurring' },
+      { id:'c3',  cat:'Sustainability', name:'Time required', lo:'a lot of time', hi:'least time', inv:true },
+      { id:'c4',  cat:'Sustainability', name:'People required', lo:'many people', hi:'few people', inv:true },
+      { id:'c5',  cat:'Sustainability', name:'Skills required', lo:'rare specialist skills', hi:'common skills' },
+      { id:'c6',  cat:'Sustainability', name:'Dependency', lo:'highly dependent', hi:'a little dependency', inv:true },
+      { id:'c7',  cat:'Sustainability', name:'Energy required', lo:'draining', hi:'energising' },
+      { id:'c8',  cat:'Sustainability', name:'Simplicity or complexity', lo:'very complex', hi:'very simple' },
+      { id:'c9',  cat:'Sustainability', name:'Scalability', lo:'hard to scale', hi:'easily scalable' },
+      { id:'c10', cat:'Impact',         name:'Reach', lo:'few people', hi:'many people' },
+      { id:'c11', cat:'Impact',         name:'Mission fit', lo:'weak', hi:'strong' },
+      { id:'c12', cat:'Impact',         name:'Durability of benefit', lo:'fades quickly', hi:'lasts for years' },
+    ];
+    // randomized per participant — fixed shuffle for this render
+    this.ORDER = ['coffee','popup','skills','apparel','license','corp'];
+    this.OPT = {
+      skills:{name:'Skills workshops'}, coffee:{name:'Coffee subscription'},
+      corp:{name:'Corporate consulting'}, license:{name:'Licensing the curriculum'},
+      popup:{name:'Pop up community events'}, apparel:{name:'Branded apparel line'},
+    };
+
+    const seeded = { 'c3:coffee':4, 'c3:popup':2, 'c3:skills':'unsure', 'c3:apparel':3, 'c3:license':5 };
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('gdm-score') || 'null'); } catch (e) {}
+    this.state = saved && saved.scores
+      ? { ci: saved.ci ?? 2, scores: saved.scores, submitted: saved.submitted ?? false, saving:false }
+      : { ci: 2, scores: seeded, submitted:false, saving:false };
+  }
+
+  persist() {
+    try {
+      localStorage.setItem('gdm-score', JSON.stringify({
+        ci: this.state.ci, scores: this.state.scores, submitted: this.state.submitted,
+      }));
+    } catch (e) {}
+  }
+
+  setScore(cid, k, val) {
+    const key = cid + ':' + k;
+    this.setState(s => ({ scores: { ...s.scores, [key]: val }, saving: true }), () => this.persist());
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ saving: false }), 550);
+  }
+
+  go(d) {
+    const ci = Math.min(this.CRIT.length - 1, Math.max(0, this.state.ci + d));
+    this.setState({ ci }, () => this.persist());
+  }
+
+  btnStyle(sel) {
+    return {
+      flex: 1, height: 50, borderRadius: 10, fontFamily: 'inherit',
+      fontSize: 16, fontWeight: 600, cursor: 'pointer', padding: 0,
+      background: sel ? '#0f6b62' : '#fff',
+      color: sel ? '#fff' : '#3c3a35',
+      border: sel ? '1px solid #0f6b62' : '1px solid #d9d5ca',
+    };
+  }
+  unsureStyle(sel) {
+    return {
+      padding: '0 13px', height: 50, borderRadius: 10, fontFamily: 'inherit',
+      fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap',
+      background: sel ? '#b3781a' : '#fff',
+      color: sel ? '#fff' : '#8c887f',
+      border: sel ? '1px solid #b3781a' : '1px dashed #cfcabd',
+    };
+  }
+
+  renderVals() {
+    const total = this.CRIT.length;
+    const ci = this.state.ci;
+    const c = this.CRIT[ci];
+    const last = ci === total - 1;
+
+    const options = this.ORDER.map(k => {
+      const cur = this.state.scores[c.id + ':' + k];
+      const buttons = [1,2,3,4,5].map(n => ({
+        n, style: this.btnStyle(cur === n), onClick: () => this.setScore(c.id, k, n),
+      }));
+      return {
+        key:k, name:this.OPT[k].name, buttons,
+        unsureStyle: this.unsureStyle(cur === 'unsure'),
+        onUnsure: () => this.setScore(c.id, k, 'unsure'),
+      };
+    });
+    const rated = this.ORDER.filter(k => this.state.scores[c.id + ':' + k] !== undefined).length;
+
+    return {
+      scoring: !this.state.submitted,
+      submitted: this.state.submitted,
+      sessionName: 'Earned income strategy',
+      cat: c.cat, critName: c.name, lo: c.lo, hi: c.hi, inv: !!c.inv,
+      counter: `Criterion ${ci + 1} of ${total}`,
+      progressW: Math.round((ci + 1) / total * 100) + '%',
+      ratedText: `${rated} of 6 rated`,
+      options,
+      saveText: this.state.saving ? 'saving…' : 'saved',
+      saveDim: this.state.saving ? 0.55 : 1,
+      nextLabel: last ? 'Submit scores' : 'Next',
+      onBack: () => this.go(-1),
+      onNext: () => { if (last) this.setState({ submitted: true }, () => this.persist()); else this.go(1); },
+      onReview: () => this.setState({ submitted: false }, () => this.persist()),
+      backStyle: {
+        width: 92, height: 50, borderRadius: 10, fontFamily: 'inherit',
+        fontSize: 16, fontWeight: 600, cursor: 'pointer',
+        background: '#fff',
+        color: ci === 0 ? '#c4c0b5' : '#3c3a35',
+        border: '1px solid #d9d5ca',
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>

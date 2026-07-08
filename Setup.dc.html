@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{ box-sizing:border-box; }
+    body{ margin:0; }
+    .tab{ color:#8c887f; text-decoration:none; padding-bottom:4px; }
+    .tab-on{ color:#0f6b62; border-bottom:2px solid #0f6b62; }
+    .wt{ -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:2px; background:#dedacf; outline:none; }
+    .wt::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:24px; height:24px; border-radius:50%; background:#fff; border:1.5px solid #0f6b62; cursor:pointer; box-shadow:0 0 0 5px rgba(15,107,98,.10); }
+    .wt::-moz-range-thumb{ width:24px; height:24px; border-radius:50%; background:#fff; border:1.5px solid #0f6b62; cursor:pointer; }
+    textarea{ font-family:inherit; }
+  </style>
+</helmet>
+
+<div style="font-family:'Hanken Grotesk',sans-serif; background:#e7e5df; min-width:100%; width:max-content; min-height:100vh; box-sizing:border-box; padding:48px; color:#1c1b18;">
+  <div>
+    <div style="font-size:12px; color:#6b6862; margin-bottom:11px; font-weight:600; letter-spacing:.02em;">Setup — build the decision</div>
+    <div style="width:980px; background:#fff; border-radius:2px; box-shadow:0 1px 3px rgba(0,0,0,.08); border:1px solid #e4e1d9; overflow:hidden;">
+
+      <!-- header -->
+      <div style="padding:22px 36px 0;">
+        <div style="display:flex; gap:24px; font-size:14px; font-weight:600; border-bottom:1px solid #efece5; padding-bottom:14px;">
+          <a href="Setup.dc.html" class="tab tab-on">Setup</a>
+          <a href="Score.dc.html" class="tab">Score</a>
+          <a href="Session.dc.html" class="tab">Session</a>
+          <a href="Results.dc.html" class="tab">Results</a>
+        </div>
+      </div>
+      <div style="padding:22px 36px 26px; display:flex; align-items:flex-end; justify-content:space-between; border-bottom:1px solid #efece5;">
+        <div>
+          <div style="font-size:22px; font-weight:600; letter-spacing:-.01em;">Set up the decision</div>
+          <div style="font-size:14px; color:#8c887f; margin-top:3px;">Define what the room scores, and how it's balanced.</div>
+        </div>
+        <a href="Session.dc.html" style="height:44px; line-height:44px; padding:0 20px; border-radius:8px; background:#0f6b62; color:#fff; text-decoration:none; font-size:15px; font-weight:600;">Start session</a>
+      </div>
+
+      <div style="padding:32px 36px 40px; display:flex; flex-direction:column; gap:38px;">
+
+        <!-- DECISION -->
+        <div>
+          <div style="font-size:15px; font-weight:600; margin-bottom:4px;">Impact statement</div>
+          <div style="font-size:13px; color:#8c887f; margin-bottom:12px;">The question the group is scoring options against.</div>
+          <textarea style="width:100%; min-height:64px; resize:vertical; border:1px solid #d9d5ca; border-radius:8px; padding:13px 15px; font-size:16px; line-height:1.4; color:#1c1b18;">Which earned-income paths should we pursue over the next two years to grow durable, mission-aligned revenue?</textarea>
+        </div>
+
+        <!-- BALANCE -->
+        <div style="border-top:1px solid #efece5; padding-top:30px;">
+          <div style="font-size:15px; font-weight:600; margin-bottom:4px;">Impact vs sustainability balance</div>
+          <div style="font-size:13px; color:#8c887f; margin-bottom:18px;">The default starting split. The room can move this live on the results screen to test how robust a pick is.</div>
+          <div style="display:flex; align-items:center; gap:16px; max-width:560px;">
+            <span style="font-size:13px; color:#8c887f; white-space:nowrap;">sustainability</span>
+            <input type="range" class="wt" min="0" max="100" value="{{ split }}" onInput="{{ onSplit }}">
+            <span style="font-size:13px; color:#8c887f; white-space:nowrap;">impact</span>
+          </div>
+          <div style="font-size:14px; color:#3c3a35; margin-top:12px; font-variant-numeric:tabular-nums;">Impact {{ splitImpact }}% · Sustainability {{ splitSust }}%</div>
+
+          <div style="display:flex; align-items:center; gap:14px; margin-top:24px;">
+            <button onClick="{{ onToggleFloors }}" style="border:none; background:{{ floorsBtnBg }}; color:{{ floorsBtnFg }}; font-family:inherit; font-size:14px; font-weight:600; padding:9px 16px; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:9px;">
+              <span style="width:30px; height:18px; border-radius:10px; background:{{ floorsTrack }}; position:relative; display:inline-block;">
+                <span style="position:absolute; top:2px; left:{{ floorsKnob }}; width:14px; height:14px; border-radius:50%; background:#fff;"></span>
+              </span>
+              Knockout floors {{ floorsLabel }}
+            </button>
+            <span style="display:flex; align-items:center; gap:8px; font-size:14px; color:{{ floorTextColor }};">
+              sustainability floor
+              <span style="border:1px solid #d9d5ca; border-radius:6px; padding:5px 12px; font-weight:600; font-variant-numeric:tabular-nums; background:#fff;">55</span>
+            </span>
+          </div>
+          <div style="font-size:13px; color:#a7a399; margin-top:10px;">A strong score on one axis can't fully hide a fatal score on another — options under the floor are struck.</div>
+        </div>
+
+        <!-- CRITERIA -->
+        <div style="border-top:1px solid #efece5; padding-top:30px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <div style="font-size:15px; font-weight:600;">Criteria</div>
+            <div style="display:flex; gap:10px;">
+              <button onClick="{{ onToggleImport }}" style="border:1px solid #d9d5ca; background:#fff; color:#3c3a35; font-family:inherit; font-size:13px; font-weight:600; padding:7px 13px; border-radius:7px; cursor:pointer;">Import from paste or file</button>
+            </div>
+          </div>
+          <div style="font-size:13px; color:#8c887f; margin-bottom:16px;">Mark a criterion <strong style="font-weight:600;">facilitator set</strong> when it has one objective value — so the room only spends effort on genuinely contested criteria.</div>
+
+          <sc-if value="{{ importOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px dashed #c9c4b7; border-radius:8px; padding:16px; margin-bottom:20px; background:#faf9f5;">
+              <div style="font-size:13px; font-weight:600; margin-bottom:8px;">Paste rows from a spreadsheet</div>
+              <textarea placeholder="name, low anchor, high anchor, weight&#10;Revenue model, short term and extractive, long term and recurring, 5" style="width:100%; min-height:72px; resize:vertical; border:1px solid #d9d5ca; border-radius:7px; padding:11px 13px; font-size:13px; line-height:1.4; color:#1c1b18;"></textarea>
+              <div style="display:flex; align-items:center; gap:12px; margin-top:11px;">
+                <button style="border:none; background:#0f6b62; color:#fff; font-family:inherit; font-size:13px; font-weight:600; padding:8px 15px; border-radius:7px; cursor:pointer;">Add these criteria</button>
+                <span style="font-size:13px; color:#8c887f;">or <span style="color:#0f6b62; font-weight:600; cursor:pointer;">upload a .csv / .xlsx</span></span>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="font-size:12px; font-weight:600; color:#0f6b62; text-transform:lowercase; letter-spacing:.03em; margin-bottom:10px;">Impact criteria</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <sc-for list="{{ impactRows }}" as="c" hint-placeholder-count="3">
+              <dc-import name="CriterionRow" row="{{ c }}" hint-size="100%,84"></dc-import>
+            </sc-for>
+          </div>
+          <button onClick="{{ onAddImpact }}" style="margin-top:12px; border:1px dashed #c9c4b7; background:#fff; color:#6b6862; font-family:inherit; font-size:13px; font-weight:600; padding:9px 14px; border-radius:7px; cursor:pointer; width:100%;">+ Add impact criterion</button>
+
+          <div style="font-size:12px; font-weight:600; color:#0f6b62; text-transform:lowercase; letter-spacing:.03em; margin:24px 0 10px;">Sustainability criteria</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <sc-for list="{{ sustRows }}" as="c" hint-placeholder-count="8">
+              <dc-import name="CriterionRow" row="{{ c }}" hint-size="100%,84"></dc-import>
+            </sc-for>
+          </div>
+          <button onClick="{{ onAddSust }}" style="margin-top:12px; border:1px dashed #c9c4b7; background:#fff; color:#6b6862; font-family:inherit; font-size:13px; font-weight:600; padding:9px 14px; border-radius:7px; cursor:pointer; width:100%;">+ Add sustainability criterion</button>
+        </div>
+
+        <!-- OPTIONS -->
+        <div style="border-top:1px solid #efece5; padding-top:30px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;">
+            <div>
+              <div style="font-size:15px; font-weight:600;">Options</div>
+              <div style="font-size:13px; color:#8c887f; margin-top:2px;">The choices the room is comparing.</div>
+            </div>
+            <button style="border:1px solid #d9d5ca; background:#fff; color:#3c3a35; font-family:inherit; font-size:13px; font-weight:600; padding:7px 13px; border-radius:7px; cursor:pointer;">Import from paste or file</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{ optionRows }}" as="o" hint-placeholder-count="6">
+              <div style="display:flex; align-items:center; gap:14px; border:1px solid #ece9e2; border-radius:8px; padding:13px 16px;">
+                <span style="width:24px; height:24px; border-radius:6px; background:rgba(15,107,98,.10); color:#0f6b62; font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; flex:none; font-variant-numeric:tabular-nums;">{{ o.num }}</span>
+                <span style="flex:1; font-size:15px; font-weight:600;">{{ o.name }}</span>
+                <button onClick="{{ o.onRemove }}" style="border:none; background:none; color:#b0aca2; font-size:20px; line-height:1; cursor:pointer; padding:0 4px;">×</button>
+              </div>
+            </sc-for>
+          </div>
+          <button onClick="{{ onAddOption }}" style="margin-top:12px; border:1px dashed #c9c4b7; background:#fff; color:#6b6862; font-family:inherit; font-size:13px; font-weight:600; padding:9px 14px; border-radius:7px; cursor:pointer; width:100%;">+ Add option</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      split: 50,
+      floorsOn: true,
+      importOpen: false,
+      impact: [
+        { id:'i1', name:'Builds durable skills', lo:'minimal', hi:'strong', w:5, mode:'group' },
+        { id:'i2', name:'Reach', lo:'few people', hi:'many people', w:3, mode:'group' },
+        { id:'i3', name:'Mission fit', lo:'weak', hi:'strong', w:4, mode:'group' },
+      ],
+      sust: [
+        { id:'s1', name:'Revenue model', lo:'short term and extractive', hi:'long term and recurring', w:5, mode:'group' },
+        { id:'s2', name:'Time required', lo:'a lot of time', hi:'least time', w:3, mode:'facil', val:3, inv:true },
+        { id:'s3', name:'People required', lo:'many people', hi:'few people', w:3, mode:'group', inv:true },
+        { id:'s4', name:'Skills required', lo:'rare specialist skills', hi:'common skills', w:2, mode:'group' },
+        { id:'s5', name:'Dependency', lo:'highly dependent', hi:'a little dependency', w:4, mode:'group', inv:true },
+        { id:'s6', name:'Energy required', lo:'draining', hi:'energising', w:3, mode:'group' },
+        { id:'s7', name:'Simplicity or complexity', lo:'very complex', hi:'very simple', w:3, mode:'group' },
+        { id:'s8', name:'Scalability', lo:'hard to scale', hi:'easily scalable', w:4, mode:'group' },
+      ],
+      options: [
+        'Skills workshops', 'Coffee subscription', 'Corporate consulting',
+        'Licensing the curriculum', 'Pop up community events', 'Branded apparel line',
+      ],
+    };
+  }
+
+  setMode(group, id, mode) {
+    this.setState(s => ({ [group]: s[group].map(c => c.id === id ? { ...c, mode } : c) }));
+  }
+  setWeight(group, id, w) {
+    this.setState(s => ({ [group]: s[group].map(c => c.id === id ? { ...c, w } : c) }));
+  }
+  setFacilVal(group, id, v) {
+    this.setState(s => ({ [group]: s[group].map(c => c.id === id ? { ...c, val: v } : c) }));
+  }
+  addCrit(group) {
+    const n = Date.now();
+    const blank = { id: group[0] + n, name: 'New criterion', lo: 'low', hi: 'high', w: 3, mode: 'group' };
+    this.setState(s => ({ [group]: [...s[group], blank] }));
+  }
+  removeOption(i) {
+    this.setState(s => ({ options: s.options.filter((_, idx) => idx !== i) }));
+  }
+  addOption() {
+    this.setState(s => ({ options: [...s.options, 'New option'] }));
+  }
+
+  buildRow(group, c) {
+    return {
+      id: c.id, name: c.name, lo: c.lo, hi: c.hi, inv: !!c.inv,
+      weight: c.w, mode: c.mode, facilVal: c.val ?? 3,
+      onGroup: () => this.setMode(group, c.id, 'group'),
+      onFacil: () => this.setMode(group, c.id, 'facil'),
+      setWeight: (w) => this.setWeight(group, c.id, w),
+      setFacilVal: (v) => this.setFacilVal(group, c.id, v),
+    };
+  }
+
+  renderVals() {
+    const imp = this.state.split;
+    return {
+      split: imp, splitImpact: imp, splitSust: 100 - imp,
+      onSplit: e => this.setState({ split: +e.target.value }),
+      floorsOn: this.state.floorsOn,
+      floorsLabel: this.state.floorsOn ? 'on' : 'off',
+      floorsBtnBg: this.state.floorsOn ? '#0f6b62' : '#f3f1ea',
+      floorsBtnFg: this.state.floorsOn ? '#fff' : '#3c3a35',
+      floorsTrack: this.state.floorsOn ? 'rgba(255,255,255,.45)' : '#cfcabd',
+      floorsKnob: this.state.floorsOn ? '14px' : '2px',
+      floorTextColor: this.state.floorsOn ? '#3c3a35' : '#b0aca2',
+      onToggleFloors: () => this.setState(s => ({ floorsOn: !s.floorsOn })),
+      importOpen: this.state.importOpen,
+      onToggleImport: () => this.setState(s => ({ importOpen: !s.importOpen })),
+      impactRows: this.state.impact.map(c => this.buildRow('impact', c)),
+      sustRows: this.state.sust.map(c => this.buildRow('sust', c)),
+      onAddImpact: () => this.addCrit('impact'),
+      onAddSust: () => this.addCrit('sust'),
+      optionRows: this.state.options.map((name, i) => ({
+        num: i + 1, name, onRemove: () => this.removeOption(i),
+      })),
+      onAddOption: () => this.addOption(),
+    };
+  }
+}
+</script>
+</body>
+</html>

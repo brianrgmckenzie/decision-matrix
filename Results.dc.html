@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{ box-sizing:border-box; }
+    body{ margin:0; }
+    .wt{ -webkit-appearance:none; appearance:none; width:100%; height:4px; border-radius:2px; background:#dedacf; outline:none; }
+    .wt::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:24px; height:24px; border-radius:50%; background:#ffffff; border:1.5px solid #0f6b62; cursor:pointer; box-shadow:0 0 0 5px rgba(15,107,98,0.10); }
+    .wt::-moz-range-thumb{ width:24px; height:24px; border-radius:50%; background:#fff; border:1.5px solid #0f6b62; cursor:pointer; }
+    .tab{ color:#8c887f; text-decoration:none; padding-bottom:4px; }
+    .tab-on{ color:#0f6b62; border-bottom:2px solid #0f6b62; }
+  </style>
+</helmet>
+
+<div style="font-family:'Hanken Grotesk',sans-serif; background:#e7e5df; min-width:100%; width:max-content; min-height:100vh; box-sizing:border-box; padding:48px; color:#1c1b18;">
+  <div style="display:flex; gap:48px; align-items:flex-start;">
+
+    <!-- ============ WIDE PROJECTOR FRAME ============ -->
+    <div style="flex:none;">
+      <div style="font-size:12px; color:#6b6862; margin-bottom:11px; font-weight:600; letter-spacing:.02em;">Results — wide projector layout</div>
+      <div style="width:1180px; background:#fff; border-radius:2px; box-shadow:0 1px 3px rgba(0,0,0,.08); border:1px solid #e4e1d9; overflow:hidden;">
+
+        <!-- header -->
+        <div style="padding:22px 36px 0;">
+          <div style="display:flex; gap:24px; font-size:14px; font-weight:600; border-bottom:1px solid #efece5; padding-bottom:14px;">
+            <a href="Setup.dc.html" class="tab">Setup</a>
+            <a href="Score.dc.html" class="tab">Score</a>
+            <a href="Session.dc.html" class="tab">Session</a>
+            <a href="Results.dc.html" class="tab tab-on">Results</a>
+          </div>
+        </div>
+        <div style="padding:22px 36px 26px; display:flex; align-items:flex-end; justify-content:space-between; border-bottom:1px solid #efece5;">
+          <div>
+            <div style="font-size:22px; font-weight:600; letter-spacing:-.01em;">Earned income strategy</div>
+            <div style="font-size:14px; color:#8c887f; margin-top:3px;">Spring board session · which revenue paths to pursue</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:18px;">
+            <span style="font-size:13px; color:#8c887f;">6 options · 9 participants · 96% coverage</span>
+            <span style="font-size:12px; font-weight:600; color:#0f6b62; background:rgba(15,107,98,.10); padding:5px 11px; border-radius:20px;">scores revealed</span>
+          </div>
+        </div>
+
+        <!-- body -->
+        <div style="display:flex; gap:44px; padding:30px 36px 38px;">
+
+          <!-- LEFT: plot + controls -->
+          <div style="flex:none; width:560px;">
+            <div style="font-size:13px; color:#8c887f; margin-bottom:14px;">Group position — impact vs sustainability. Ring width grows with disagreement.</div>
+            <div style="display:flex; gap:10px;">
+              <div style="writing-mode:vertical-rl; transform:rotate(180deg); font-size:12px; color:#a7a399; display:flex; align-items:center; justify-content:center; padding-bottom:18px;">sustainability →</div>
+              <div style="flex:1;">
+                <dc-import name="DecisionPlot" geo="{{ geoWide }}" hint-size="520,520"></dc-import>
+                <div style="display:flex; justify-content:space-between; font-size:11px; color:#a7a399; margin-top:7px;">
+                  <span>0</span><span>50</span><span>impact →</span><span>100</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- controls -->
+            <div style="margin-top:26px; display:flex; flex-direction:column; gap:22px;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
+                  <span style="font-size:14px; font-weight:600;">Weighting</span>
+                  <span style="font-size:14px; color:#3c3a35; font-variant-numeric:tabular-nums;">Impact {{ readImpact }}% · Sustainability {{ readSustain }}%</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:14px;">
+                  <span style="font-size:12px; color:#8c887f; white-space:nowrap;">sustainability</span>
+                  <input type="range" class="wt" min="0" max="100" value="{{ sliderVal }}" onInput="{{ onSlide }}">
+                  <span style="font-size:12px; color:#8c887f; white-space:nowrap;">impact</span>
+                </div>
+                <div style="font-size:12px; color:#a7a399; margin-top:10px;">Moving this re-rewards the score and reorders the list below. The dots never move — only what is rewarded moves.</div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:14px;">
+                <button onClick="{{ toggleFloors }}" style="border:none; background:{{ floorsBtnBg }}; color:{{ floorsBtnFg }}; font-family:inherit; font-size:14px; font-weight:600; padding:9px 16px; border-radius:6px; cursor:pointer; display:flex; align-items:center; gap:9px;">
+                  <span style="width:30px; height:18px; border-radius:10px; background:{{ floorsTrack }}; position:relative; display:inline-block;">
+                    <span style="position:absolute; top:2px; left:{{ floorsKnob }}; width:14px; height:14px; border-radius:50%; background:#fff;"></span>
+                  </span>
+                  Knockout floors {{ floorsLabel }}
+                </button>
+                <span style="font-size:12px; color:#a7a399;">Sustainability floor 55 — dims and strikes options that fall below it.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: ranking -->
+          <div style="flex:1; min-width:0;">
+            <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:6px;">
+              <div>
+                <div style="font-size:14px; font-weight:600;">Weighted ranking</div>
+                <div style="font-size:12px; color:#a7a399; margin-top:2px;">Follows the slider — secondary to the plot.</div>
+              </div>
+              <span style="font-size:12px; font-weight:600; color:#fff; background:#0f6b62; padding:6px 12px; border-radius:20px; white-space:nowrap;">top pick · {{ topName }}</span>
+            </div>
+
+            <div style="display:flex; gap:10px; align-items:flex-start; background:rgba(179,120,26,.08); border:1px solid rgba(179,120,26,.25); border-radius:6px; padding:11px 13px; margin:14px 0 18px;">
+              <span style="width:7px; height:7px; border-radius:50%; background:#b3781a; margin-top:6px; flex:none;"></span>
+              <span style="font-size:13px; color:#7a5512; line-height:1.45;">Lowest alignment: <strong style="font-weight:600;">{{ worstName }}</strong> — only {{ worstAlign }}% agreement, currently ranked #{{ worstRank }}. A single average would hide that.</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 44px 44px 92px 44px; gap:14px; font-size:11px; color:#a7a399; padding-bottom:10px; border-bottom:1px solid #e4e1d9;">
+              <span>option</span><span style="text-align:right;">impact</span><span style="text-align:right;">sustain</span><span>weighted</span><span style="text-align:right;">score</span>
+            </div>
+
+            <sc-for list="{{ ranked }}" as="r" hint-placeholder-count="6">
+              <div style="display:grid; grid-template-columns:1fr 44px 44px 92px 44px; gap:14px; align-items:center; padding:14px 0; border-bottom:1px solid #efece5; opacity:{{ r.rowOpacity }};">
+                <div style="min-width:0; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span style="font-weight:600; font-size:15px; text-decoration:{{ r.strike }};">{{ r.name }}</span>
+                  <sc-if value="{{ r.isTop }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px; font-weight:600; color:#fff; background:#0f6b62; padding:2px 7px; border-radius:9px; white-space:nowrap;">top pick</span></sc-if>
+                  <sc-if value="{{ r.poor }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px; font-weight:600; color:#fff; background:#b3781a; padding:2px 7px; border-radius:9px; white-space:nowrap;">low alignment</span></sc-if>
+                  <sc-if value="{{ r.below }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px; font-weight:600; color:#b3781a; border:1px solid #b3781a; padding:1px 6px; border-radius:9px; white-space:nowrap;">below floor</span></sc-if>
+                </div>
+                <span style="text-align:right; font-variant-numeric:tabular-nums; color:#6b6862; font-size:14px;">{{ r.impact }}</span>
+                <span style="text-align:right; font-variant-numeric:tabular-nums; color:#6b6862; font-size:14px;">{{ r.sustain }}</span>
+                <div style="height:6px; background:#efece5; border-radius:3px; overflow:hidden;">
+                  <div style="height:100%; width:{{ r.barW }}; background:{{ r.barColor }};"></div>
+                </div>
+                <span style="text-align:right; font-weight:600; font-size:17px; font-variant-numeric:tabular-nums;">{{ r.combinedR }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ NARROW FRAME ============ -->
+    <div style="flex:none;">
+      <div style="font-size:12px; color:#6b6862; margin-bottom:11px; font-weight:600; letter-spacing:.02em;">Results — narrow layout</div>
+      <div style="width:460px; background:#fff; border-radius:2px; box-shadow:0 1px 3px rgba(0,0,0,.08); border:1px solid #e4e1d9; overflow:hidden;">
+
+        <div style="padding:18px 24px 14px; border-bottom:1px solid #efece5;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="font-size:18px; font-weight:600;">Earned income strategy</div>
+            <span style="font-size:11px; font-weight:600; color:#0f6b62; background:rgba(15,107,98,.10); padding:4px 9px; border-radius:20px;">revealed</span>
+          </div>
+          <div style="font-size:12px; color:#8c887f; margin-top:3px;">6 options · 9 participants · 96% coverage</div>
+        </div>
+
+        <div style="padding:20px 24px 28px;">
+          <div style="font-size:12px; color:#8c887f; margin-bottom:12px;">Ring width grows with disagreement.</div>
+          <div style="display:flex; gap:8px;">
+            <div style="writing-mode:vertical-rl; transform:rotate(180deg); font-size:11px; color:#a7a399; display:flex; align-items:center; padding-bottom:14px;">sustainability →</div>
+            <div style="flex:1;">
+              <dc-import name="DecisionPlot" geo="{{ geoNarrow }}" hint-size="360,360"></dc-import>
+              <div style="display:flex; justify-content:space-between; font-size:10px; color:#a7a399; margin-top:5px;">
+                <span>0</span><span>impact →</span><span>100</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:22px;">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:11px;">
+              <span style="font-size:13px; font-weight:600;">Weighting</span>
+              <span style="font-size:12px; color:#3c3a35; font-variant-numeric:tabular-nums;">I {{ readImpact }}% · S {{ readSustain }}%</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:11px;">
+              <span style="font-size:11px; color:#8c887f;">sust</span>
+              <input type="range" class="wt" min="0" max="100" value="{{ sliderVal }}" onInput="{{ onSlide }}">
+              <span style="font-size:11px; color:#8c887f;">impact</span>
+            </div>
+            <button onClick="{{ toggleFloors }}" style="margin-top:18px; width:100%; border:none; background:{{ floorsBtnBg }}; color:{{ floorsBtnFg }}; font-family:inherit; font-size:13px; font-weight:600; padding:11px 14px; border-radius:6px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:9px;">
+              <span style="width:30px; height:18px; border-radius:10px; background:{{ floorsTrack }}; position:relative; display:inline-block;">
+                <span style="position:absolute; top:2px; left:{{ floorsKnob }}; width:14px; height:14px; border-radius:50%; background:#fff;"></span>
+              </span>
+              Knockout floors {{ floorsLabel }}
+            </button>
+          </div>
+
+          <div style="display:flex; align-items:center; justify-content:space-between; margin:24px 0 8px;">
+            <span style="font-size:13px; font-weight:600;">Weighted ranking</span>
+            <span style="font-size:11px; font-weight:600; color:#fff; background:#0f6b62; padding:4px 10px; border-radius:20px;">top · {{ topName }}</span>
+          </div>
+
+          <sc-for list="{{ ranked }}" as="r" hint-placeholder-count="6">
+            <div style="display:flex; align-items:center; gap:12px; padding:11px 0; border-bottom:1px solid #efece5; opacity:{{ r.rowOpacity }};">
+              <div style="flex:1; min-width:0;">
+                <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                  <span style="font-weight:600; font-size:14px; text-decoration:{{ r.strike }};">{{ r.name }}</span>
+                  <sc-if value="{{ r.poor }}" hint-placeholder-val="{{ false }}"><span style="font-size:9px; font-weight:600; color:#fff; background:#b3781a; padding:2px 6px; border-radius:8px; white-space:nowrap;">low align</span></sc-if>
+                  <sc-if value="{{ r.below }}" hint-placeholder-val="{{ false }}"><span style="font-size:9px; font-weight:600; color:#b3781a; border:1px solid #b3781a; padding:1px 5px; border-radius:8px; white-space:nowrap;">below floor</span></sc-if>
+                </div>
+                <div style="font-size:11px; color:#a7a399; margin-top:3px; font-variant-numeric:tabular-nums;">impact {{ r.impact }} · sustain {{ r.sustain }}</div>
+              </div>
+              <span style="font-weight:600; font-size:16px; font-variant-numeric:tabular-nums;">{{ r.combinedR }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { impactWeight: 50, floorsOn: false };
+
+  OPTIONS = [
+    { key:'skills',  name:'Skills workshops',        short:'Skills',    impact:90, sustain:50, align:0.70 },
+    { key:'coffee',  name:'Coffee subscription',     short:'Coffee',    impact:64, sustain:88, align:0.90 },
+    { key:'corp',    name:'Corporate consulting',    short:'Corporate', impact:78, sustain:72, align:0.40 },
+    { key:'license', name:'Licensing the curriculum',short:'Licensing', impact:56, sustain:80, align:0.82 },
+    { key:'popup',   name:'Pop up community events', short:'Pop up',    impact:70, sustain:42, align:0.60 },
+    { key:'apparel', name:'Branded apparel line',    short:'Apparel',   impact:46, sustain:52, align:0.72 },
+  ];
+
+  FLOOR = 55;
+  POOR = 0.65;
+
+  geo(S) {
+    const w = this.state.impactWeight / 100;
+    const sx = v => v / 100 * S;
+    const sy = v => S - v / 100 * S;
+    const k = S / 520;
+    const dots = this.OPTIONS.map(o => {
+      const dis = 1 - o.align;
+      const r = (10 + dis * 70) * k;
+      const poor = o.align < this.POOR;
+      const below = this.state.floorsOn && o.sustain < this.FLOOR;
+      const cx = sx(o.impact), cy = sy(o.sustain);
+      return {
+        key:o.key, cx, cy, r,
+        dotR: 5.5 * k + 1.6,
+        ring: poor ? '#b3781a' : '#0f6b62',
+        ringW: poor ? 2.2 : 1.4,
+        dim: below ? 0.24 : 1,
+        label: o.short,
+        lx: cx, ly: cy + r + 13 * k + 5,
+        fs: 12 * k + 2.5,
+      };
+    });
+    const deg = Math.atan2(-(1 - w), w) * 180 / Math.PI;
+    const px = S * 0.15, py = S * 0.85;
+    const L = S * 0.11, h = L * 0.42;
+    return {
+      s: S, half: S / 2, edge: S - 14, innerW: S - 1,
+      dots,
+      floorY: S * 0.45, floorYLabel: S * 0.45 - 7, showFloor: this.state.floorsOn,
+      arrowT: `translate(${px},${py}) rotate(${deg})`,
+      arrowLen: L,
+      arrowPts: `${L},0 ${L - h},${-h * 0.6} ${L - h},${h * 0.6}`,
+      favX: px, favY: py + 18,
+    };
+  }
+
+  renderVals() {
+    const w = this.state.impactWeight / 100;
+    const impactPct = this.state.impactWeight;
+    const sustPct = 100 - impactPct;
+
+    let rows = this.OPTIONS.map(o => {
+      const combined = w * o.impact + (1 - w) * o.sustain;
+      const below = this.state.floorsOn && o.sustain < this.FLOOR;
+      const poor = o.align < this.POOR;
+      return {
+        key:o.key, name:o.name, impact:o.impact, sustain:o.sustain, align:o.align,
+        combined, combinedR: Math.round(combined), below, poor,
+      };
+    });
+    rows.sort((a, b) => b.combined - a.combined);
+    const topKey = (rows.filter(r => !r.below)[0] || rows[0]).key;
+    rows = rows.map(r => ({
+      ...r,
+      isTop: r.key === topKey,
+      strike: r.below ? 'line-through' : 'none',
+      rowOpacity: r.below ? 0.5 : 1,
+      barW: Math.round(r.combined) + '%',
+      barColor: r.below ? '#cbb48b' : '#0f6b62',
+    }));
+
+    const top = rows.find(r => r.isTop);
+    const worst = [...this.OPTIONS].sort((a, b) => a.align - b.align)[0];
+    const worstRank = rows.findIndex(r => r.key === worst.key) + 1;
+
+    const floorsOn = this.state.floorsOn;
+    return {
+      geoWide: this.geo(520),
+      geoNarrow: this.geo(360),
+      ranked: rows,
+      topName: top.name, topScore: top.combinedR,
+      readImpact: impactPct, readSustain: sustPct,
+      worstName: worst.name, worstAlign: Math.round(worst.align * 100), worstRank,
+      sliderVal: this.state.impactWeight,
+      floorsOn,
+      floorsLabel: floorsOn ? 'on' : 'off',
+      floorsBtnBg: floorsOn ? '#0f6b62' : '#f3f1ea',
+      floorsBtnFg: floorsOn ? '#ffffff' : '#3c3a35',
+      floorsTrack: floorsOn ? 'rgba(255,255,255,.45)' : '#cfcabd',
+      floorsKnob: floorsOn ? '14px' : '2px',
+      onSlide: e => this.setState({ impactWeight: +e.target.value }),
+      toggleFloors: () => this.setState(s => ({ floorsOn: !s.floorsOn })),
+    };
+  }
+}
+</script>
+</body>
+</html>
